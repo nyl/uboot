@@ -2,7 +2,7 @@ if ARCH_EXYNOS
 
 config BOARD_COMMON
 	def_bool y
-	depends on !TARGET_SMDKV310 && !TARGET_ARNDALE && !TARGET_EXYNOS_MOBILE && !TARGET_E850_96
+	depends on !TARGET_SMDKV310 && !TARGET_ARNDALE && !TARGET_EXYNOS_MOBILE && !TARGET_EXYNOS2400_E1S && !TARGET_E850_96
 
 config SPI_BOOTING
 	bool
@@ -260,6 +260,17 @@ config TARGET_EXYNOS_MOBILE
 	select LINUX_KERNEL_IMAGE_HEADER
 	select OF_CONTROL
 
+config TARGET_EXYNOS2400_E1S
+	bool "Samsung Galaxy S24 (Exynos 2400, S-Boot chainload)"
+	select ARM64
+	select BOARD_EARLY_INIT_F
+	select LINUX_KERNEL_IMAGE_HEADER
+	select OF_CONTROL
+	help
+	  Chainloaded from the stock S-Boot as the boot.img kernel. Uses the
+	  devicetree passed by S-Boot and boots the Linux Image appended to
+	  the U-Boot binary at EL1.
+
 config SYS_SOC
 	default "exynos"
 
@@ -286,5 +297,6 @@ source "board/samsung/espresso7420/Kconfig"
 source "board/samsung/axy17lte/Kconfig"
 source "board/samsung/e850-96/Kconfig"
 source "board/samsung/exynos-mobile/Kconfig"
+source "board/samsung/exynos2400/Kconfig"
 
 endif

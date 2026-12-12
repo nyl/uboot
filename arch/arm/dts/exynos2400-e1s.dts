@@ -1,0 +1,16 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Placeholder devicetree: the real one is the Linux DTB handed over by S-Boot.
+ */
+
+/dts-v1/;
+
+/ {
+	model = "Samsung Galaxy S24 (SM-S921B)";
+	compatible = "samsung,e1s", "samsung,exynos2400";
+	#address-cells = <2>;
+	#size-cells = <1>;
+
+	chosen {
+	};
+};

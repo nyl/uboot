@@ -1,0 +1,18 @@
+if TARGET_EXYNOS2400_E1S
+
+config ENV_SOURCE_FILE
+	default "exynos2400"
+
+config LNX_KRNL_IMG_TEXT_OFFSET_BASE
+	default TEXT_BASE
+
+config SYS_BOARD
+	default "exynos2400"
+
+config SYS_CONFIG_NAME
+	default "exynos2400"
+
+config SYS_VENDOR
+	default "samsung"
+
+endif # TARGET_EXYNOS2400_E1S
